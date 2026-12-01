@@ -24,7 +24,7 @@ EXAMPLE_INPUT = [
   76
 ]
 
-REAL_INPUT = File.read("./input.txt").split(/\n/)[0...-1].map { |n| n.to_i }
+REAL_INPUT = File.read("./input.txt").split(/\n/)[0...-1].map(&.to_i)
 
 
 def part1(input : Array(Int32))
@@ -34,7 +34,7 @@ def part1(input : Array(Int32))
     .sort_by(&.last)
     .map(&.first)
     .last(3)
-    .reduce(1) { |a,b| a * b  }
+    .product
 end
 
 def part2(input : Array(Int32))
@@ -44,7 +44,7 @@ def part2(input : Array(Int32))
     .sort_by(&.last)
     .map(&.first)
     .first(3)
-    .reduce(1) { |a,b| a * b }
+    .product
 end
 
 puts "part 1"

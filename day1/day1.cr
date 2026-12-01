@@ -31,9 +31,9 @@ def part1(input : Array(Int32))
   input
     .tally
     .to_a
-    .sort { |a,b| b[1] <=> a[1] }
-    .map { |a| a[0] }
-    .first(3)
+    .sort_by(&.last)
+    .map(&.first)
+    .last(3)
     .reduce(1) { |a,b| a * b  }
 end
 
@@ -41,10 +41,10 @@ def part2(input : Array(Int32))
   input
     .tally
     .to_a
-    .sort { |a,b| b[1] <=> a[1] }
-    .map { |a| a[0] }
-    .last(3)
-    .reduce(1) { |a,b| a * b  }
+    .sort_by(&.last)
+    .map(&.first)
+    .first(3)
+    .reduce(1) { |a,b| a * b }
 end
 
 puts "part 1"

@@ -1,33 +1,28 @@
-
 enum Waypoint
-  Red
   Orange
   Yellow
   Green
   Blue
   Violet
+  Red
 end
 
-def parse_waypoint(raw : String) : Waypoint
-  case raw
-  when "r" then  Waypoint::Red
-  when "o" then  Waypoint::Orange
-  when "y" then  Waypoint::Yellow
-  when "g" then  Waypoint::Green
-  when "b" then  Waypoint::Blue
-  when "v" then  Waypoint::Violet
-  else     raise "unknown waypoint"
+def parse(str : String) Array(Waypoint)
+  str.split("").map do |raw|
+    case raw
+    when "r" then  Waypoint::Red
+    when "o" then  Waypoint::Orange
+    when "y" then  Waypoint::Yellow
+    when "g" then  Waypoint::Green
+    when "b" then  Waypoint::Blue
+    when "v" then  Waypoint::Violet
+    else     raise "unknown waypoint"
+    end
   end
 end
 
-COLORS = ["red", ""]
 
-
-def part1(str : String) : Int32
-  instructions : Array(Waypoint) = str
-    .split("")
-    .map { |char| parse_waypoint(char) }
-
+def part1(instructions : Array(Waypoint)) : Int32
   position = 0
   color = Waypoint::Red
 
@@ -43,14 +38,16 @@ def part1(str : String) : Int32
   return position
 end
 
-EXAMPLE_INPUT = "obbvb"
-REAL_INPUT = File.read("./input.txt").strip
+def part2(instructions : Array(Waypoint)) : Int32
+  part1(instructions.sort.reverse)
+end
 
+REAL_INPUT = parse(File.read("./input.txt").strip)
 
 puts "part 1"
-puts "Example input #{part1(EXAMPLE_INPUT)}"
+puts "Example input #{part1(parse("obbvb"))}"
 puts "Real input #{part1(REAL_INPUT)}"
 
-# puts "part 2"
-# puts "Example input #{part2(EXAMPLE_INPUT)}"
-# puts "Real input #{part2(REAL_INPUT)}"
+puts "part 2"
+puts "Example input #{part2(parse("rybryb"))}"
+puts "Real input #{part2(REAL_INPUT)}"

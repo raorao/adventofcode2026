@@ -23,19 +23,13 @@ end
 
 
 def part1(instructions : Array(Waypoint)) : Int32
-  position = 0
-  color = Waypoint::Red
-
-  instructions.each do |instruction|
-    if instruction > color
-      position += instruction.value - color.value
-    else # instruction <= color
-      position += 6 - color.value + instruction.value
+  ([Waypoint::Red] + instructions).each_cons(2).sum do |(prev, curr)|
+    if curr > prev
+      curr.value - prev.value
+    else # around the horn
+      Waypoint.values.size - prev.value + curr.value
     end
-    color = instruction
   end
-
-  return position
 end
 
 def part2(instructions : Array(Waypoint)) : Int32

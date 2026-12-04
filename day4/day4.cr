@@ -36,37 +36,47 @@ def parse(strs : Array(String)) : Array(Barcode)
   end
 end
 
-def shortest_pattern(pattern : Barcode, barcode : Barcode) : Int32
-  return pattern.size if pattern.cycle.first(barcode.size).to_a == barcode
-  return Int32::MAX  if pattern.size == barcode.size
 
-  next_char = barcode[pattern.size]
+def shortest_pattern(barcode : Barcode) : Int32 | Nil
+  (1..barcode.size).find do |pattern_length|
+    pattern = Array(Color).new(pattern_length, Color::All)
 
-  if next_char.wild?
-    Color.values.min_of do |color|
-      shortest_pattern(pattern + [color], barcode)
+    barcode.each_with_index do |color, index|
+      if !color.wild?
+        pattern[index % pattern_length] = color
+      end
     end
-  else
-    shortest_pattern(pattern + [next_char], barcode)
+
+    barcode == pattern.cycle.first(barcode.size).to_a
   end
 end
 
+
 def part1(str : Array(String)) Int32
   barcodes = parse(str)
+  barcodes.sum { |barcode| shortest_pattern(barcode) || Int32::MAX }
+end
 
-  barcodes.sum do |barcode|
-    shortest_pattern([] of Color, barcode)
-  end
+def part2(str : Array(String)) Int32
+  part1([str.join])
 end
 
 
 EXAMPLE_INPUT = <<-TEXT
-  rgbrgbrgbr
-  ?rv
-  o??v???y
-  ??bg?v??
-  ??b?????
-  ???
+  rro??
+  ?g
+  ?g???
+  ??r?????
+  ??g?
+  ??
+  yy?v?o
+  ???v
+  b?g??
+  ?y??v?or
+  ????r?o
+  ??
+  ?????
+  ?r??v?r
   TEXT
 
 REAL_INPUT = File.read("./input.txt").split(/\n/)[0...-1]
@@ -75,6 +85,6 @@ puts "part 1"
 puts "Example input #{part1(EXAMPLE_INPUT.split(/\n/))}"
 puts "Real input #{part1(REAL_INPUT)}"
 
-# puts "part 2"
-# puts "Example input #{part2(EXAMPLE_INPUT.split(/\n/))}"
-# puts "Real input #{part2(REAL_INPUT)}"
+puts "part 2"
+puts "Example input #{part2(EXAMPLE_INPUT.split(/\n/))}"
+puts "Real input #{part2(REAL_INPUT)}"

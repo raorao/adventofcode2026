@@ -1,4 +1,3 @@
-
 @[Flags]
 enum Color
   Red
@@ -36,11 +35,17 @@ def parse(strs : Array(String)) : Array(Barcode)
   end
 end
 
+def part1(str : Array(String)) Int32
+  barcodes = parse(str)
+  barcodes.sum { |barcode| shortest_pattern(barcode) || Int32::MAX }
+end
 
 def shortest_pattern(barcode : Barcode) : Int32 | Nil
   (1..barcode.size).find do |pattern_length|
-    pattern = Array(Color).new(pattern_length, Color::All)
+    pattern = Array(Color).new(pattern_length, Color::None)
 
+    # set pattern colors based on what's observed in the barcode.
+    # overwriting is fine, since the resulting pattern will not be valid
     barcode.each_with_index do |color, index|
       if !color.wild?
         pattern[index % pattern_length] = color
@@ -49,12 +54,6 @@ def shortest_pattern(barcode : Barcode) : Int32 | Nil
 
     barcode == pattern.cycle.first(barcode.size).to_a
   end
-end
-
-
-def part1(str : Array(String)) Int32
-  barcodes = parse(str)
-  barcodes.sum { |barcode| shortest_pattern(barcode) || Int32::MAX }
 end
 
 def part2(str : Array(String)) Int32

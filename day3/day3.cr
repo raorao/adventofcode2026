@@ -1,8 +1,3 @@
-# every row has N candididates
-# given
-
-
-
 record Tree, x : Int32, y : Int32
 
 def parse(map : Array(String)) : Set(Tree)

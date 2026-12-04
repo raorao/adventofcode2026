@@ -1,28 +1,11 @@
 # every row has N candididates
 # given
 
-EXAMPLE_INPUT = <<-TEXT
-  #...#
-  .....
-  .....
-  .....
-  #...#
-  TEXT
 
-  # A Tree(@x=1, @y=0),
-  # B Tree(@x=4, @y=1),
-  # x difference = 3, y difference = 1
-
-  # C = Tree(@x=3, @y=4),
-    # x 3 = B.x - Dy
-    # y 4 = B.y + Dy
-  # D = Tree(@x=0, @y=3)
-    # x = C.x - Dx
-    # y = C.y - Dy
 
 record Tree, x : Int32, y : Int32
 
-def part1(map : Array(String)) : Int32
+def parse(map : Array(String)) : Set(Tree)
   trees = Set(Tree).new
 
   map.each_with_index do |row, y|
@@ -33,7 +16,13 @@ def part1(map : Array(String)) : Int32
     end
   end
 
-  successes = 0
+  trees
+end
+
+def part1(map : Array(String)) : Int32
+  trees = parse(map)
+
+  squares = 0
 
   trees.each do |tree|
     top_rights = trees.select { |c| c.y == tree.y && c.x > tree.x }
@@ -42,25 +31,18 @@ def part1(map : Array(String)) : Int32
       has_bottom_left = trees.includes?(Tree.new(tree.x, target_y))
       has_bottom_right = trees.includes?(Tree.new(right.x, target_y))
       if has_bottom_left && has_bottom_right
-        successes += 1
+        squares += 1
       end
     end
   end
-  successes
+
+  squares
 end
 
 def part2(map : Array(String)) : Int32
-  trees = Set(Tree).new
+  trees = parse(map)
 
-  map.each_with_index do |row, y|
-    row.split("").each_with_index do |point, x|
-      if point == "#"
-        trees.add(Tree.new(x,y))
-      end
-    end
-  end
-
-  successes = 0
+  squares = 0
 
   trees.each do |tree|
     corner_two_candidates = trees.select do |candidate|
@@ -75,16 +57,24 @@ def part2(map : Array(String)) : Int32
       corner_four = Tree.new(corner_three.x - deltaX, corner_three.y - deltaY)
 
       if trees.includes?(corner_three) && trees.includes?(corner_four)
-        successes += 1
+        squares += 1
       end
 
     end
   end
-  successes
+
+  squares
 end
 
 REAL_INPUT = File.read("./input.txt").split(/\n/)[0...-1]
 
+EXAMPLE_INPUT = <<-TEXT
+  #...#
+  .....
+  .....
+  .....
+  #...#
+  TEXT
 
 puts "part 1"
 puts "Example input #{part1(EXAMPLE_INPUT.split(/\n/))}"

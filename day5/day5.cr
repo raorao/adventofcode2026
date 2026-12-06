@@ -7,7 +7,7 @@ record Backspace
 
 alias Operation = Append | Multiply | Divide | Replace | Octalize | Backspace
 
-def parse(str : String)
+def parse(str : String) : Array(Operation)
   str.split(" ").map do |raw|
     case raw
     when /\[(\d+)\]/          then Append.new($1)

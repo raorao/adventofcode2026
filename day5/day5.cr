@@ -26,6 +26,7 @@ def part1and2(str : String, max_presses : Int32) : Int32
   candidates = Set.new([0])
 
   (1..max_presses).each do
+    orig_size = candidates.size
     operations.cartesian_product(candidates.to_a).each do |(operation, num)|
       new_num = case operation
         when Append     then (num.to_s + operation.value.to_s).to_i
@@ -41,6 +42,10 @@ def part1and2(str : String, max_presses : Int32) : Int32
         candidates << new_num
       end
     end
+
+    if orig_size == candidates.size
+      break
+    end
   end
 
   candidates.sum
@@ -51,12 +56,11 @@ def part1(str : String) : Int32
 end
 
 def part2(str : String) : Int32
-  part1and2(str, str.size)
+  part1and2(str, Int32::MAX)
 end
 
 EXAMPLE_INPUT = "[9] [*9] [/2] [1->9] [oct] [bksp]"
 REAL_INPUT = "[0->9] [5] [1->9] [oct] [*7] [bksp] [7] [*9] [/3]"
-
 
 puts "part 1"
 puts "Example input #{part1(EXAMPLE_INPUT)}"

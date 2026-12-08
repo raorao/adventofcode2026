@@ -32,7 +32,7 @@ def part1(str : String, target  : Node) : Coordinate
 end
 
 def evaluate(instruction : Instruction, graph : Hash(String, Instruction)) : Coordinate
-  p "evaluate #{instruction}"
+  # p "evaluate #{instruction}"
   case instruction
   when At then
     {instruction.x, instruction.y}
@@ -48,9 +48,8 @@ def evaluate(instruction : Instruction, graph : Hash(String, Instruction)) : Coo
       Math.min(target1Coords[0], target2Coords[0]) + (xDistance // 2),
       Math.min(target1Coords[1], target2Coords[1]) + (yDistance // 2)
     }
-else raise "we messed up"
+  else raise "we messed up"
   end
-
 end
 
 example = <<-TEXT
@@ -66,6 +65,6 @@ TEXT
 
 real_input = File.read("./input.txt")[0...-1]
 
-# p "Example input #{part1(example)}"
+p "Example input #{part1(example, "SHOVEL")}"
 p "Real input #{part1(real_input, "SHOVEL")}"
-p "Real input #{part1(real_input, "X")}"
+# p "Real input #{part1(real_input, "X")}"
